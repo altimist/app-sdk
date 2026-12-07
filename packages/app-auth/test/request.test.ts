@@ -83,6 +83,12 @@ describe("decision 14: DELETE /api/account", () => {
     for (const h of [{ origin: "https://checkers.altimist.app" }, { "sec-fetch-site": "same-origin" }, { "sec-fetch-site": "none" }])
       expect(await refusal(authenticateAccountDeletion(del({ cookie: "__Host-altimist_app=live", ...h }), opts()))).toBe("ok");
   });
+  it("the cookie path trusts Sec-Fetch-Site same-origin behind a TLS-terminating proxy (request.url is http://)", async () => {
+    const behindProxy = (headers: Record<string, string>) => new Request("http://checkers.altimist.app/api/account", { method: "DELETE", headers });
+    const own = { cookie: "__Host-altimist_app=live", origin: "https://checkers.altimist.app" };
+    expect(await refusal(authenticateAccountDeletion(behindProxy({ ...own, "sec-fetch-site": "same-origin" }), opts()))).toBe("ok");
+    expect(await refusal(authenticateAccountDeletion(behindProxy(own), opts()))).toBe("400 browser"); // no Fetch metadata: still fails closed
+  });
   it("a bad bearer is refused even when a live cookie is also sent", async () => {
     expect(await refusal(authenticateAccountDeletion(del({ authorization: "Bearer junk", cookie: "__Host-altimist_app=live" }), opts()))).toBe("401 token");
   });
