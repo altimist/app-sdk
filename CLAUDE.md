@@ -285,3 +285,11 @@ npm run build     # build every package to dist/
 ## Deployment
 
 npm, public packages under `@altimist/*`. Packages stay `private: true` until publishing is unblocked: the design is a GitHub Actions release job with npm provenance, and GitHub Actions does not start for altimist repos today. Until it does, the owner publishes by hand with `node scripts/publish.mjs` (pinned to registry.npmjs.org, no provenance; `docs/PUBLISHING.md`). An assistant never publishes (it may run `--dry-run`), never logs in to npm and never handles an npm token or OTP. See `docs/specs/F-001-app-sdk.md`.
+
+## Commits and merges
+
+This repo is public, so its history names no person (rule set 7 Dec 2026).
+
+- **Identity:** every commit's author and committer is `Altimist <noreply@altimist.com>`. Set it per command (`git -c user.name=Altimist -c user.email=noreply@altimist.com commit …`) or in this clone's local config, never globally. Fix a branch with another identity before merging: `git rebase --exec 'git -c user.name=Altimist -c user.email=noreply@altimist.com commit --amend --no-edit --reset-author' origin/main`.
+- **Merges:** rebase only (`gh pr merge <n> --rebase`). Squash and merge commits are turned off in the repo settings.
+- **Content:** commit messages, PR descriptions and files name no people and hold no claude.ai session links. End a commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` only, with no `Claude-Session` line.
