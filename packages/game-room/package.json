@@ -1,9 +1,17 @@
 {
   "name": "@altimist/game-room",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Turn-based online play by game code for a Cloudflare Worker: two Durable Objects (the game's room and the per-address limiter) and the /<kind>/api/ routes. A device cookie, no sign-in. Names no game: each game registers its own kind.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/altimist/app-sdk.git",
+    "directory": "packages/game-room"
+  },
+  "homepage": "https://github.com/altimist/app-sdk/tree/main/packages/game-room#readme",
+  "bugs": {
+    "url": "https://github.com/altimist/app-sdk/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -18,7 +26,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "scripts": {
     "types": "wrangler types --config test/wrangler.jsonc --strict-vars=false test/worker-configuration.d.ts",

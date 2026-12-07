@@ -4,7 +4,7 @@ Turn-based online play by game code, for a Cloudflare Worker. Two people on two 
 
 The person is a device, not an account: a random value in an `HttpOnly` cookie (`__Host-game_device` unless the Worker names its own), whose SHA-256 names the person. No sign-in.
 
-Version 0.0.0, `private: true`: not published yet. Apache-2.0 (`LICENSE`). The page side is `@altimist/app-kit`'s shell (`Kit.create({ api })`).
+Version 0.1.0. Apache-2.0 (`LICENSE`). The page side is `@altimist/app-kit`'s shell (`Kit.create({ api })`).
 
 ## What a game's Worker does
 

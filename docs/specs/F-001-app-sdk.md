@@ -6,7 +6,7 @@
 > **Update when:** a package is added or moved in, the release route changes (in particular when
 > GitHub Actions is restored), F-055 changes the token or the App server contract, or an open
 > question is ruled.
-> **Related:** altimist-strategy ADR-103 (Proposed, one App SDK repo); altimist-id F-055 (Draft r2b,
+> **Related:** altimist-strategy ADR-103 (Accepted 7 Dec 2026, one App SDK repo); altimist-id F-055 (Draft r2b,
 > per-App access tokens) and F-042 r7 (the shared authorization-server core); altimist-app
 > `docs/architecture/apps-as-modules/README.md` (Apps in their own repos at `<id>.altimist.app`).
 
@@ -23,9 +23,9 @@
 | Owner | The repo owner |
 | Reviewers | a security reviewer, altimist-id's owners (token format) |
 | Created | 2026-12-01 |
-| Last updated | 2026-12-04 (r5: the games kit and the move list move here as public, generic packages, `@altimist/app-kit` and `@altimist/game-room`, replacing r4, decided by the owner on 4 Dec 2026; r4: the games kit and move list stay private in altimist-app, ruled by the owner; r3: licence Apache-2.0 and the interim owner-run publish ruled by the owner; r2: review fixes) |
+| Last updated | 2026-12-07 (r6: `@altimist/app-kit` and `@altimist/game-room` made publishable at 0.1.0 for their first publish, approved with ADR-103 accepted; `@altimist/app-auth` stays private; r5: the games kit and the move list move here as public, generic packages, `@altimist/app-kit` and `@altimist/game-room`, replacing r4, decided by the owner on 4 Dec 2026; r4: the games kit and move list stay private in altimist-app, ruled by the owner; r3: licence Apache-2.0 and the interim owner-run publish ruled by the owner; r2: review fixes) |
 | Target release | TBD (blocked: F-055 approval; until GitHub Actions runs, the owner publishes by hand, `docs/PUBLISHING.md`) |
-| Depends on | F-055 (altimist-id, Draft r2b): the token and the App server contract. ADR-103 (Proposed). GitHub Actions running for altimist repos, for release only. |
+| Depends on | F-055 (altimist-id, Draft r2b): the token and the App server contract. ADR-103 (Accepted). GitHub Actions running for altimist repos, for release only. |
 
 ---
 
@@ -132,8 +132,8 @@ the App SDK's rules, and looks like mine**.
 | Package | Status | What it is | Runtime |
 |---|---|---|---|
 | `@altimist/app-auth` | **This spec**, 0.0.0, `private: true` | The F-055 App token verifier, session helper, request helpers, `jti` store adapters; `/testing`; `/conformance` (and the `app-auth-conformance` CLI) | Workers and Node 22+ (the CLI: Node only) |
-| `@altimist/app-kit` | 0.0.0, `private: true` (4 Dec 2026; was altimist-app's `@altimist/games-kit` 0.1.0) | For any App: head, manifest, link card, icons, the page's policy and headers, `appStandard`. For a game: the page build, the shell (`kit.js`, `kit.css`, a neutral `theme.css`), the 3D board with `piece` and `plan` hooks, three.js (MIT, vendored), `kitConformance`. No brand, no font | Browser, and Node 22+ at build time |
-| `@altimist/game-room` | 0.0.0, `private: true` (4 Dec 2026; was altimist-app's `@altimist/move-list` 0.1.0) | Turn-based play by game code: `registerKind`, `gameApi` and its routes, `MoveListDO` and `GameAccountDO`, codes, limits, the device cookie (`__Host-game_device`, or the Worker's own name) | Workers (`./room`: plain Node too) |
+| `@altimist/app-kit` | 0.1.0, publishable (7 Dec 2026; moved here 4 Dec 2026, was altimist-app's `@altimist/games-kit` 0.1.0) | For any App: head, manifest, link card, icons, the page's policy and headers, `appStandard`. For a game: the page build, the shell (`kit.js`, `kit.css`, a neutral `theme.css`), the 3D board with `piece` and `plan` hooks, three.js (MIT, vendored), `kitConformance`. No brand, no font | Browser, and Node 22+ at build time |
+| `@altimist/game-room` | 0.1.0, publishable (7 Dec 2026; moved here 4 Dec 2026, was altimist-app's `@altimist/move-list` 0.1.0) | Turn-based play by game code: `registerKind`, `gameApi` and its routes, `MoveListDO` and `GameAccountDO`, codes, limits, the device cookie (`__Host-game_device`, or the Worker's own name) | Workers (`./room`: plain Node too) |
 | `@altimist/app-page-kit` | Later, unscoped | The page kit Apps use to sit in the shell | Browser |
 
 Rules:
@@ -531,8 +531,8 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   real Origin; accepting a missing Origin or any Origin on the device route; dropping the room's kind
   check; trusting a client's `x-game-kind` or `x-game-person`; removing the join brake, the address
   window, the open-games limit or the /64 keying; widening the `GAME_DEVICE_COOKIE` name rule.
-- **AC-24 (US-7)** Pending, the owner's step: publishing both packages (they stay `private: true` at
-  0.0.0 until then), and Altimist's games moving onto them in their own repos.
+- **AC-24 (US-7)** Pending, the owner's step: publishing both packages (approved 7 Dec 2026; both are
+  0.1.0 and publishable, `docs/PUBLISHING.md`), and Altimist's games moving onto them in their own repos.
 
 ### Non-functional
 
@@ -564,7 +564,7 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
 - `T-001`: add the App SDK (this repo) once an epic for Apps in their own repos exists.
 
 ### Decisions worth recording
-- One App SDK repo with independently versioned packages: ADR-103 (Proposed).
+- One App SDK repo with independently versioned packages: ADR-103 (Accepted).
 
 ### Cross-repo impacts
 - `altimist-id`: the contract test (AC-19); F-055 open question 3 is answered by ADR-103.
@@ -629,7 +629,7 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
 
 - altimist-id F-055 r2b (decisions 1, 7, 9, 11, 12, 14, 15; AC-19 to AC-25, AC-30; App server
   contract), F-042 r7, F-039 (D10, D15), F-025.
-- altimist-strategy ADR-103 (Proposed), ADR-101 (Proposed), ADR-033.
+- altimist-strategy ADR-103 (Accepted), ADR-101 (Proposed), ADR-033.
 - altimist-app `docs/architecture/apps-as-modules/README.md`, `desktop/src/app-session.ts`.
 - RFC 9068 (JWT access tokens), RFC 8725 (JWT best practice), RFC 7515.
 - [Changesets](https://github.com/changesets/changesets),

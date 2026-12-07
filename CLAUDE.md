@@ -259,7 +259,7 @@ Ideas about where Altimist goes next, and the plan being executed now, both live
 
 Altimist's App SDK: small, independently versioned packages for building Apps on Altimist, published publicly to npm under `@altimist/*`. The first package is `@altimist/app-auth`, the App token verifier that altimist-id F-055 (per-App access tokens) asks every App server to use. `@altimist/app-kit` (an App's page, policy, icons and checks, and a game shell with a 3D board) and `@altimist/game-room` (play by game code on a Worker) are the games kit and the move list, moved here from altimist-app as public, generic packages (decided 4 Dec 2026, replacing the 2 Dec ruling that kept them private). **No package names a game or carries an Altimist brand asset** (Brandon Text, the design system's shield, wordmark, colour and type tokens): those stay private, Altimist's own games supply them, and `scripts/packages-scan.test.mjs` fails if one appears. The repo belongs to the altimist organisation. It serves theme T-001 (AIOS as Consumer Product) in altimist-strategy.
 
-Binding sources: altimist-id F-055 (per-App access tokens) and F-042 r7 (the shared authorization-server core), and the altimist-strategy ADR "One App SDK repo for the packages Apps depend on" (Proposed).
+Binding sources: altimist-id F-055 (per-App access tokens) and F-042 r7 (the shared authorization-server core), and the altimist-strategy ADR "One App SDK repo for the packages Apps depend on" (ADR-103, Accepted 7 Dec 2026).
 
 ## Stack
 
@@ -284,7 +284,7 @@ npm run build     # build every package to dist/
 
 ## Deployment
 
-npm, public packages under `@altimist/*`. Packages stay `private: true` until publishing is unblocked: the design is a GitHub Actions release job with npm provenance, and GitHub Actions does not start for altimist repos today. Until it does, the owner publishes by hand with `node scripts/publish.mjs` (pinned to registry.npmjs.org, no provenance; `docs/PUBLISHING.md`). An assistant never publishes (it may run `--dry-run`), never logs in to npm and never handles an npm token or OTP. See `docs/specs/F-001-app-sdk.md`.
+npm, public packages under `@altimist/*`. `@altimist/app-kit` and `@altimist/game-room` are publishable (0.1.0, approved 7 Dec 2026); `@altimist/app-auth` stays `private: true` until F-055 is approved. The designed release route is a GitHub Actions release job with npm provenance, and GitHub Actions does not start for altimist repos today. Until it does, the owner publishes by hand with `node scripts/publish.mjs` (pinned to registry.npmjs.org, no provenance; `docs/PUBLISHING.md`). An assistant never publishes (it may run `--dry-run`), never logs in to npm and never handles an npm token or OTP. See `docs/specs/F-001-app-sdk.md`.
 
 ## Commits and merges
 

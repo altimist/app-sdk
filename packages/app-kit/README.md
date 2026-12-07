@@ -2,9 +2,9 @@
 
 Build a web App or a game for Altimist: the page build, its Content Security Policy and headers, the head, web app manifest, icons and link card, the checks that a page keeps the App SDK's rules, and a game shell (welcome card, settings, sound, light or dark, share and Add to Home Screen, the tool bar and cards, play by code, the offline worker) with a themeable look and a 3D board.
 
-Version 0.0.0, `private: true`: not published yet. Apache-2.0 (`LICENSE`); it includes three.js 0.186.1 under the MIT licence (`NOTICE`, `vendor/three/LICENSE`).
+Version 0.1.0. Apache-2.0 (`LICENSE`); it includes three.js 0.186.1 under the MIT licence (`NOTICE`, `vendor/three/LICENSE`).
 
-**It names no game and carries no brand.** A page built with nothing but the kit uses its neutral theme (plain greys, system fonts) and is complete. Your App brings its own look: its colours, its fonts (served from its own path), and its maker's mark (section "The App's look"). The rules every App on Altimist keeps are in the App SDK, [`docs/sdk/SDK.md`](../../docs/sdk/SDK.md) and [`REFERENCE.md`](../../docs/sdk/REFERENCE.md); the checks here (`./conformance`) encode the page rules among them.
+**It names no game and carries no brand.** A page built with nothing but the kit uses its neutral theme (plain greys, system fonts) and is complete. Your App brings its own look: its colours, its fonts (served from its own path), and its maker's mark (section "The App's look"). The rules every App on Altimist keeps are in the App SDK, [`docs/sdk/SDK.md`](https://github.com/altimist/app-sdk/blob/main/docs/sdk/SDK.md) and [`REFERENCE.md`](https://github.com/altimist/app-sdk/blob/main/docs/sdk/REFERENCE.md); the checks here (`./conformance`) encode the page rules among them.
 
 Two layers, usable apart:
 
@@ -125,7 +125,7 @@ What the page tells it, with `update({ … })` (each field optional; `three.stat
 
 **The glide plan.** `glide(move, ms)` carries a move that is already made, so the board already shows its result: `{ path, takes, with }`. `path` is the squares one piece visits, first to last (two for a plain move); the piece now on the last square is carried along them, one leg after another. `takes` gives, for each leg, the square of the piece it takes (faded as the mover arrives), or `null`. `with` lists other pieces that move at the same time, each `[from, to]`. `finish()` lands every glide at once, each move whole.
 
-A worked example, a game of discs with jumps that take, is in [`docs/sdk/examples/discs3d.mjs`](../../docs/sdk/examples/discs3d.mjs): its `piece` draws one disc, or two stacked for a crowned piece, and its `plan` carries a multi-jump along every landing.
+A worked example, a game of discs with jumps that take, is in [`docs/sdk/examples/discs3d.mjs`](https://github.com/altimist/app-sdk/blob/main/docs/sdk/examples/discs3d.mjs): its `piece` draws one disc, or two stacked for a crowned piece, and its `plan` carries a multi-jump along every landing.
 
 ## Checking a game
 

@@ -259,7 +259,7 @@ Runs on Cloudflare Workers and Node 22 or later. One dependency (`jose`, pinned)
 
 ## 11. Building blocks: `@altimist/app-kit` and `@altimist/game-room`
 
-**Planned** as packages: both are version 0.0.0, private and unpublished (the first publish is a separate step by Altimist's owner); their code and tests are in this repository's `packages/`. Neither names a game or carries an Altimist brand asset (a test over every package file fails if one does). The rules they help keep carry their own labels in the sections named.
+Both are version 0.1.0, published to npm by Altimist's owner, by hand; their code and tests are in this repository's `packages/`. Neither names a game or carries an Altimist brand asset (a test over every package file fails if one does). The rules they help keep carry their own labels in the sections named.
 
 ### 11.1 `@altimist/app-kit`
 
@@ -302,3 +302,4 @@ These meet section 7 rows 2 to 5 for the routes they serve (**Listing**).
 |---|---|---|
 | 2.0 | 4 Dec 2026 | First public draft (written 2 Dec; brought up to date on 4 Dec: the host label and two-letter ids are enforced by the shell, listings may carry several signatures) |
 | 2.1 | 4 Dec 2026 | Section 11: the building blocks `@altimist/app-kit` and `@altimist/game-room` (unpublished); Versions moves to section 12 |
+| 2.2 | 7 Dec 2026 | Section 11: both building blocks are version 0.1.0 and published to npm |

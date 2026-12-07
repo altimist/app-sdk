@@ -119,7 +119,7 @@ An App is **a folder of static files** served from its own host and, only if it 
 
 ### 6.1 Building with the SDK's packages
 
-Altimist builds its own games with two packages from this repository, and you may build yours with them too. They name no game and carry no Altimist brand: a page built with nothing else uses a neutral theme and system fonts, and your App supplies its own look, fonts and mark (section 8). Both are Apache-2.0, version 0.0.0, private and **not published yet** (**Planned**: Altimist's owner publishes them by hand, as a separate step). Until then, read them and run their tests in this repository. `REFERENCE.md` section 11 lists what each one exports.
+Altimist builds its own games with two packages from this repository, and you may build yours with them too. They name no game and carry no Altimist brand: a page built with nothing else uses a neutral theme and system fonts, and your App supplies its own look, fonts and mark (section 8). Both are Apache-2.0, at version 0.1.0, and published to npm by Altimist's owner, by hand (`npm view @altimist/app-kit version` shows the latest). You can also read them and run their tests in this repository. `REFERENCE.md` section 11 lists what each one exports.
 
 | Package | What it gives you | The rules it helps you keep |
 |---|---|---|
@@ -246,7 +246,6 @@ How an outside developer submits these results will be published with the submis
 | Camera and microphone | not available to listed web Apps |
 | Deleting server data of an App without accounts | how a person asks for it is not decided |
 | A pre-submission entry check, submitting a conformance report | planned |
-| Publishing `@altimist/app-kit` and `@altimist/game-room` | both are 0.0.0, private and unpublished; the first publish is a separate step by Altimist's owner. Until then they are in this repository only |
 | Shared storage beyond an App's own, inviting a contact into an App | proposals only, not designed; any such feature would need a permission screen |
 
 This section is updated in every version of this document.
@@ -257,5 +256,6 @@ This section is updated in every version of this document.
 |---|---|---|
 | 2.0 | 4 Dec 2026 | First public draft (written 2 Dec; brought up to date on 4 Dec: the shell now enforces the App's own host and two-letter ids) |
 | 2.1 | 4 Dec 2026 | Section 6.1: the games kit and the game room are now public building blocks in this repository, `@altimist/app-kit` and `@altimist/game-room` (unpublished); section 9 says what the game room keeps and for how long |
+| 2.2 | 7 Dec 2026 | Section 6.1: `@altimist/app-kit` and `@altimist/game-room` are version 0.1.0 and published to npm by hand; section 12 drops the row about publishing them |
 
 A change that tightens a rule is announced before it is enforced at listing. The packages carry their own versions and changelogs.

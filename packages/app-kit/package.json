@@ -1,9 +1,17 @@
 {
   "name": "@altimist/app-kit",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Build a web App or a game for Altimist: the page build, its Content Security Policy and headers, the head, manifest, icons and link card, the checks, and a game shell with a themeable look and a 3D board. Names no game and carries no brand.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/altimist/app-sdk.git",
+    "directory": "packages/app-kit"
+  },
+  "homepage": "https://github.com/altimist/app-sdk/tree/main/packages/app-kit#readme",
+  "bugs": {
+    "url": "https://github.com/altimist/app-sdk/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"

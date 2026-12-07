@@ -164,11 +164,14 @@ owner's machine), which is why the CI route stays the plan.
   package and the script both check the copy is identical). Every publishable `package.json` says
   `"license": "Apache-2.0"`. The script still refuses `UNLICENSED` as a guard and has no way to
   override it.
-- **`private: true`: still blocks.** `@altimist/app-auth` stays private until F-055 is approved
+- **What is publishable.** `@altimist/app-kit` and `@altimist/game-room` are publishable at 0.1.0
+  (approved 7 Dec 2026: ADR-103 accepted). The script publishes those two and skips `@altimist/app-auth`.
+- **`private: true`: still blocks `@altimist/app-auth`.** It stays private until F-055 is approved
   (F-001 AC-3), and `packages/app-auth/test/runtime.test.ts` asserts it; the script skips it until
   then. Making it publishable is a reviewed PR that removes `private` and updates that test, together
   with a version PR (the script refuses `0.0.0`).
-- **The repo stays private** for now. Making it public is a separate decision (F-001 open question 3).
+- **The repo stays private until the first packages are live** on npm; the owner makes it public
+  after that (F-001 open question 3).
 
 ## Testing the script
 
@@ -176,7 +179,8 @@ owner's machine), which is why the CI route stays the plan.
   after publishing, the registry pin, a dry run and full runs, with real git against a throwaway repo
   (your own git config is ignored) and a stubbed npm.
 - `node scripts/publish.integration.mjs --branch <branch> --commit <sha>` (by hand): a real dry run
-  against `origin` and the npm registry. Run 1 must skip every package (all are private) and publish
+  against `origin` and the npm registry. Run 1, the packages as they are, must skip the private ones
+  (`@altimist/app-auth`), reach the step before `npm publish` for every other one, and publish
   nothing; run 2 uses a test-only override (`"private": false`, version 0.0.1; not a command-line
   flag) to reach the step before `npm publish` for every package, answering each confirmation with
   the name of the package just shown, and must produce one record per package.
