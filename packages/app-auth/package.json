@@ -1,0 +1,45 @@
+{
+  "name": "@altimist/app-auth",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Verify Altimist App tokens (altimist-id F-055) on an App's server, mint the App's own session, and prove it with a conformance suite",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    },
+    "./conformance": {
+      "types": "./dist/conformance.d.ts",
+      "import": "./dist/conformance.js"
+    }
+  },
+  "bin": {
+    "app-auth-conformance": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cli.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "mutation": "node scripts/mutation-check.mjs"
+  },
+  "dependencies": {
+    "jose": "6.2.17"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

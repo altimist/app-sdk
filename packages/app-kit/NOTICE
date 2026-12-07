@@ -1,0 +1,11 @@
+@altimist/app-kit
+Copyright Altimist Ltd. Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This package includes third-party software, under its own licence:
+
+three.js 0.186.1 (vendor/three/three.core.js, vendor/three/three.module.js,
+vendor/three/OrbitControls.js)
+Copyright 2010-2026 three.js authors
+Licensed under the MIT License: see vendor/three/LICENSE.
+OrbitControls.js has one change: its import of 'three' reads './three.module.js'
+(vendor/three/README.md).

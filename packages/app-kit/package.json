@@ -1,0 +1,46 @@
+{
+  "name": "@altimist/app-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Build a web App or a game for Altimist: the page build, its Content Security Policy and headers, the head, manifest, icons and link card, the checks, and a game shell with a themeable look and a 3D board. Names no game and carries no brand.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./build": "./build.mjs",
+    "./csp": "./csp.mjs",
+    "./app": "./app.mjs",
+    "./icons": "./icons.mjs",
+    "./make-icons": "./make-icons.mjs",
+    "./conformance": "./conformance.mjs",
+    "./kit/*": "./kit/*",
+    "./vendor/three/*": "./vendor/three/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.mjs",
+    "kit",
+    "vendor",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node -e \"console.log('@altimist/app-kit ships its files as they are: nothing to build')\"",
+    "typecheck": "node --check build.mjs && node --check csp.mjs && node --check app.mjs && node --check icons.mjs && node --check make-icons.mjs && node --check conformance.mjs && node --check kit/kit.js && node --check kit/board3d.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "node --test test/board3d.browser.mjs"
+  },
+  "peerDependencies": {
+    "typescript": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

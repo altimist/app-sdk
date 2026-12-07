@@ -1,0 +1,72 @@
+/* The kit's neutral theme (@altimist/app-kit): every variable kit.css reads, in plain greys and system fonts, so a page built with no look of its own is complete and
+   readable. It is inlined first; the App's own look (buildGamePage({ look: { css } })) comes after it and may redefine any variable here. Light and dark are both
+   first class: dark follows the device until the person chooses, and .kit-night is an element that is always dark, whatever the page (the welcome cover).
+   Layers, bottom to top: the stage (a soft light on the page colour, then optional grain) -> fog cards (.fog) -> glass on chrome only (.glass) -> controls and text. */
+:root {
+  --tx: #1d1f23; --tx2: rgba(29,31,35,.80); --tx3: rgba(29,31,35,.66); --ink-accent: #4a5361;
+  --page: #f4f4f2; --hairline: rgba(29,31,35,.12);
+  --chip: #1d1f23; --on-chip: #ffffff; --focus-ring: rgba(29,31,35,.5); --field: rgba(29,31,35,.05); --field-b: rgba(29,31,35,.20);
+  --card: linear-gradient(180deg,rgba(255,255,255,.78),rgba(250,250,249,.60)); --card-b: rgba(29,31,35,.12);
+  --stage: radial-gradient(60% 52% at 50% 15%,rgba(255,255,255,.60) 0%,rgba(255,255,255,0) 78%);
+  --stage-centred: radial-gradient(54% 46% at 50% 52%,rgba(255,255,255,.70) 0%,rgba(255,255,255,0) 78%);
+  --glass: rgba(255,255,255,.72); --glass-b: rgba(29,31,35,.15); --glass-edge: inset 0 1px 0 rgba(255,255,255,.90); --glass-sh: 0 14px 26px -12px rgba(0,0,0,.22); --glass-blur: blur(20px) saturate(1.4); --glass-solid: #fafaf9;
+  --blur: blur(8px); --shadow: 0 22px 52px -34px rgba(0,0,0,.25); --grain: 0; --grain-img: none;
+  --halo: radial-gradient(closest-side,rgba(255,255,255,.60),rgba(255,255,255,0) 79%);
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  /* the board is the object: the same in light and dark */
+  --sq-dark: #6b7079; --sq-light: #d5d7db; --pick: rgba(255,255,255,.95);
+  --pw-fill: #fafafa; --pw-edge: #1d1f23; --pb-fill: #2a2d33; --pb-edge: #d5d7db;
+  /* colours kit.css uses with an alpha of its own, as "r g b" channels: rgb(var(--kit-shade) / 0.4) */
+  --kit-shade: 20 22 26;          /* shadows, the dimmed room behind a card or a sheet in dark, the focus ring's edge */
+  --kit-deep: 0 0 0;              /* the deepest shadows (a dragged piece, the level slider's thumb) */
+  --kit-veil: 20 22 26;           /* the dimmed room behind a sheet in light */
+  --kit-mark-on-light: 29 31 35;  /* marks on a light square */
+  --kit-mark-on-dark: 250 250 250;/* marks on a dark square */
+  --kit-alert: 190 40 40;         /* a square in danger, on a light square, and the alert glow's edge */
+  --kit-alert-soft: 245 170 170;  /* a square in danger, on a dark square, and the alert glow's centre */
+  --kit-warm: 255 250 240;        /* the warm light of a win */
+  --kit-accent: 205 205 210;      /* the sparks of a win, and the warm light's edge */
+  --kit-cool: 200 212 228;        /* the calm light of a loss or a draw */
+  --live: #15803d;                /* the friend's dot when they are here */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tx: #eef0f3; --tx2: rgba(238,240,243,.80); --tx3: rgba(238,240,243,.60); --ink-accent: #b9c0cc;
+    --page: #181a1f; --hairline: rgba(238,240,243,.14);
+    --chip: #eef0f3; --on-chip: #181a1f; --focus-ring: rgba(238,240,243,.5); --field: rgba(0,0,0,.30); --field-b: rgba(238,240,243,.20);
+    --card: linear-gradient(180deg,rgba(60,64,72,.50),rgba(40,43,50,.55)); --card-b: rgba(238,240,243,.16);
+    --stage: radial-gradient(60% 52% at 50% 15%,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 78%);
+    --stage-centred: radial-gradient(54% 46% at 50% 52%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 78%);
+    --glass: rgba(255,255,255,.08); --glass-b: rgba(238,240,243,.22); --glass-edge: inset 0 1px 0 rgba(255,255,255,.25); --glass-sh: 0 14px 26px -10px rgba(0,0,0,.55); --glass-solid: #262930;
+    --shadow: 0 26px 64px -36px rgba(0,0,0,.66);
+    --halo: radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0) 79%);
+    --live: #52d68a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], .kit-night {
+  --tx: #eef0f3; --tx2: rgba(238,240,243,.80); --tx3: rgba(238,240,243,.60); --ink-accent: #b9c0cc;
+  --page: #181a1f; --hairline: rgba(238,240,243,.14);
+  --chip: #eef0f3; --on-chip: #181a1f; --focus-ring: rgba(238,240,243,.5); --field: rgba(0,0,0,.30); --field-b: rgba(238,240,243,.20);
+  --card: linear-gradient(180deg,rgba(60,64,72,.50),rgba(40,43,50,.55)); --card-b: rgba(238,240,243,.16);
+  --stage: radial-gradient(60% 52% at 50% 15%,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 78%);
+  --stage-centred: radial-gradient(54% 46% at 50% 52%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 78%);
+  --glass: rgba(255,255,255,.08); --glass-b: rgba(238,240,243,.22); --glass-edge: inset 0 1px 0 rgba(255,255,255,.25); --glass-sh: 0 14px 26px -10px rgba(0,0,0,.55); --glass-solid: #262930;
+  --shadow: 0 26px 64px -36px rgba(0,0,0,.66);
+  --halo: radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0) 79%);
+  --live: #52d68a;
+  color-scheme: dark;
+}
+
+/* the stage: a soft light on the page colour, fixed to the screen, then grain (none unless the look sets --grain and --grain-img) */
+html, body { margin: 0; min-height: 100%; }
+body { background-color: var(--page); background-image: var(--stage); background-attachment: fixed; color: var(--tx); font-family: var(--font-head); font-weight: 400; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain); mix-blend-mode: overlay; background-image: var(--grain-img); }
+
+/* the two surfaces: glass is chrome only, fog is the card */
+.glass { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-b); box-shadow: var(--glass-edge), var(--glass-sh); }
+.fog { background: var(--card); border: 1px solid var(--card-b); box-shadow: var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

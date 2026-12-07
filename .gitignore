@@ -1,0 +1,59 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# Logs
+*.log
+logs/
+
+# Build / dependency directories — add stack-specific ones below
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+target/
+
+# Coverage / test artifacts
+coverage/
+.nyc_output/
+.coverage
+htmlcov/
+
+# Local Claude Code overrides (not shared with team)
+.claude/settings.local.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Workers types for the game room's fixture Worker, written by `wrangler types` (packages/game-room: npm run types)
+packages/game-room/test/worker-configuration.d.ts
+packages/game-room/.types/
+# compiled output never belongs beside the fixture's source (the tests import worker.ts)
+packages/game-room/test/*.js
+packages/game-room/test/*.js.map
+packages/game-room/test/*.d.ts
+
+# wrangler local state
+.wrangler/

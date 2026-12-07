@@ -1,0 +1,5 @@
+/* Test fixture: Pebbles' own styles. */
+.pb-title { margin: 0 0 16px; font-weight: 500; }
+.pb-board { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; }
+.pb-cell { width: 64px; height: 64px; border-radius: 12px; border: 1px solid var(--hairline); background: transparent; }
+.pb-pebble { display: block; width: 28px; height: 28px; margin: auto; border-radius: 50%; background: currentColor; }

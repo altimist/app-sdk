@@ -1,0 +1,14 @@
+// The fixture Worker the tests run (test/worker.ts): one made-up game, "pebbles", served the way a game's own Worker serves the room. Never deployed.
+{
+  "name": "game-room-fixture",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-10-01",
+  "durable_objects": {
+    "bindings": [
+      { "name": "MOVE_LIST", "class_name": "MoveListDO" },
+      { "name": "GAME_ACCOUNT", "class_name": "GameAccountDO" }
+    ]
+  },
+  "migrations": [{ "tag": "game-room-v1", "new_sqlite_classes": ["MoveListDO", "GameAccountDO"] }],
+  "vars": { "GAME_ALLOWED_ORIGINS": "https://pebbles.example" }
+}

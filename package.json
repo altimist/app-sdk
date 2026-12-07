@@ -1,0 +1,26 @@
+{
+  "name": "app-sdk",
+  "private": true,
+  "description": "Altimist's App SDK: small, independently versioned packages for building Apps on Altimist",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces && node --test scripts/publish.test.mjs scripts/packages-scan.test.mjs scripts/examples.test.mjs",
+    "mutation": "npm run mutation --workspaces --if-present",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

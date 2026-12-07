@@ -1,0 +1,38 @@
+{
+  "name": "@altimist/game-room",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Turn-based online play by game code for a Cloudflare Worker: two Durable Objects (the game's room and the per-address limiter) and the /<kind>/api/ routes. A device cookie, no sign-in. Names no game: each game registers its own kind.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./room": {
+      "types": "./dist/move-list-room.d.ts",
+      "import": "./dist/move-list-room.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "types": "wrangler types --config test/wrangler.jsonc --strict-vars=false test/worker-configuration.d.ts",
+    "build": "npm run types:runtime && tsc -p tsconfig.build.json",
+    "typecheck": "npm run types && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "types:runtime": "node -e \"require('node:fs').mkdirSync('.types', { recursive: true })\" && wrangler types --config test/wrangler.jsonc --include-env=false .types/runtime.d.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "wrangler": "4.171.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
