@@ -129,7 +129,13 @@ node scripts/publish.mjs --commit "$sha"
 ```
 
 No `npm ci` is needed in your checkout: the script uses Node's built-ins only, and the clone installs
-its own dependencies. Then open the release record PR from the link it prints, and merge it.
+its own dependencies. Then open the release record PR from the link it prints, and merge it with
+`gh pr merge <n> --rebase` (the only merge method this repo allows).
+
+The tag and the release record commit carry the git identity read from your checkout. This repo's
+history names no person (`CLAUDE.md`, "Commits and merges"), so before a real run set that
+checkout's local identity, not your global one:
+`git config user.name Altimist && git config user.email noreply@altimist.com`.
 
 ## No npm provenance
 
