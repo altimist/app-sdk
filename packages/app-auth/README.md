@@ -33,7 +33,7 @@ try {
   return nativeSessionAnswer(value, session);                         // { sessionId, expiresAt }
 } catch (e) {
   if (e instanceof AppRequestError) return new Response(null, { status: e.status });
-  throw e; // KeySetUnavailableError, or the jti store failed: answer 503, not "signed out"
+  return new Response(null, { status: 503 }); // KeySetUnavailableError, or the jti store failed: never "signed out"
 }
 
 // Every other route
