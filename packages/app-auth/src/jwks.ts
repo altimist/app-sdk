@@ -67,10 +67,12 @@ export class JwksCache {
         return true;
       } catch {
         return false;
-      } finally {
-        this.inFlight = null;
       }
-    })();
+      // Cleared in a `.finally` and not inside the body: a `fetch` that throws synchronously settles the
+      // body before `??=` assigns it, and a clear inside the body would then run first and leave it stuck.
+    })().finally(() => {
+      this.inFlight = null;
+    });
     return this.inFlight;
   }
 
