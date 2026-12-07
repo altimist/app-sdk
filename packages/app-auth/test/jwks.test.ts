@@ -70,6 +70,16 @@ describe("key set", () => {
     t += 1;
     expect(await code(v.verify(await issuer.appToken({ clientId: CLIENT })))).toBe("unavailable");
   });
+  it("a fetch that throws synchronously once does not stop the key set being fetched again", async () => {
+    let calls = 0;
+    const v = make(((url, init) => {
+      if (calls++ === 0) throw new Error("thrown before any promise");
+      return issuer.fetch(url, init);
+    }) as Fetch);
+    expect(await code(v.verify(await issuer.appToken({ clientId: CLIENT })))).toBe("unavailable");
+    expect(await code(v.verify(await issuer.appToken({ clientId: CLIENT })))).toBe("accepted");
+    expect(calls).toBe(2);
+  });
   it("ignores private keys and keys that are not ES256 P-256", async () => {
     const token = await issuer.appToken({ clientId: CLIENT });
     const [pub] = issuer.jwks().keys;
