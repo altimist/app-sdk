@@ -4,11 +4,18 @@
 //
 //   node scripts/publish.integration.mjs --branch <branch> --commit <sha>
 //
-// Run 1 is the script as the owner gets it: @altimist/app-auth is "private": true until F-055 is
-// approved (F-001 AC-3), so it is skipped and there is nothing to publish. Run 2 lays "private": false
-// and version 0.0.1 over each package.json for the checks only (a test-only option of main(); there is
-// no such command-line flag; 0.0.0 is refused as the placeholder) to reach the step before
-// `npm publish`. Its record says 0.0.1 while the packed tarball is the real 0.0.0: expected here.
+// Run 1 is the script as the owner gets it: every package is "private": true until F-055 is approved
+// (F-001 AC-3), so each is skipped and there is nothing to publish. Run 2 lays "private": false and
+// version 0.0.1 over each package.json for the checks only (a test-only option of main(); there is no
+// such command-line flag; 0.0.0 is refused as the placeholder) to reach the step before `npm publish`
+// for every package. Its records say 0.0.1 while the packed tarballs are the real 0.0.0: expected here.
+//
+// The confirmation is answered the way the owner answers it: with the name of the package whose
+// tarball was just printed (the script's "== <name>@<version>" line), never a fixed name, so the
+// script's own check that the typed name matches each package is exercised, not bypassed.
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { main } from "./publish.mjs";
 
 const arg = (name) => process.argv[process.argv.indexOf(name) + 1];
@@ -18,23 +25,51 @@ if (!branch || !commit || !process.argv.includes("--branch") || !process.argv.in
   console.error("usage: node scripts/publish.integration.mjs --branch <branch> --commit <sha>");
   process.exit(2);
 }
-const ask = async (q) => {
-  console.log(`${q}(answered by the test: the package name)`);
-  return "@altimist/app-auth";
-};
 
-console.log('### Run 1: as shipped (expect: app-auth skipped as private, nothing to publish)');
-const first = await main(["--commit", commit, "--dry-run"], { branch, ask });
-if (first.records.length !== 0) {
+// Every package in this checkout (the script refuses to run unless this checkout's publish.mjs
+// matches the commit's, so this is the commit's package list too).
+const packagesDir = join(dirname(dirname(fileURLToPath(import.meta.url))), "packages");
+const expected = readdirSync(packagesDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => JSON.parse(readFileSync(join(packagesDir, d.name, "package.json"), "utf8")).name)
+  .sort();
+
+let shown = null; // the package whose tarball the script printed last
+const asked = [];
+const log = (s) => {
+  console.log(s);
+  const m = /^\n== (@[a-z0-9-]+\/[a-z0-9-]+)@\S+$/.exec(s);
+  if (m) shown = m[1];
+};
+const ask = async (q) => {
+  if (!shown) throw new Error(`asked to confirm before any package was shown: ${q}`);
+  console.log(`${q}${shown}   (typed by the test: the package just shown)`);
+  asked.push(shown);
+  const answer = shown;
+  shown = null; // one answer per package shown
+  return answer;
+};
+const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+console.log(`### Run 1: as shipped (expect: all ${expected.length} packages skipped as private, nothing to publish)`);
+const first = await main(["--commit", commit, "--dry-run"], { branch, ask, log });
+if (first.records.length !== 0 || asked.length !== 0) {
   console.error("FAIL: run 1 found something to publish", first);
   process.exit(1);
 }
 console.log("PASS: nothing to publish");
 
-console.log('\n### Run 2: test-only override "private": false, 0.0.1 (expect: dry run reaches npm publish, publishes nothing)');
-const out = await main(["--commit", commit, "--dry-run"], { branch, ask, manifestOverride: { private: false, version: "0.0.1" } });
-if (out.published.length !== 0 || out.records.length !== 1 || !out.records[0].integrity.startsWith("sha512-")) {
-  console.error("FAIL: unexpected result", out);
+console.log(`\n### Run 2: test-only override "private": false, 0.0.1 (expect: dry run reaches npm publish for ${expected.join(", ")}, publishes nothing)`);
+const out = await main(["--commit", commit, "--dry-run"], { branch, ask, log, manifestOverride: { private: false, version: "0.0.1" } });
+const recorded = out.records.map((r) => r.package);
+const problems = [
+  out.published.length !== 0 && `published ${out.published.join(", ")}`,
+  !same(recorded, expected) && `records for ${recorded.join(", ") || "nothing"}, expected ${expected.join(", ")}`,
+  !same(asked, expected) && `confirmations asked for ${asked.join(", ") || "nothing"}, expected one each for ${expected.join(", ")}`,
+  ...out.records.filter((r) => !r.integrity?.startsWith("sha512-") || r.dryRun !== true || r.version !== "0.0.1").map((r) => `bad record for ${r.package}`),
+].filter(Boolean);
+if (problems.length) {
+  console.error(`FAIL: ${problems.join("; ")}`, out);
   process.exit(1);
 }
-console.log("PASS: dry run completed");
+console.log(`PASS: dry run completed for ${recorded.join(", ")}`);
