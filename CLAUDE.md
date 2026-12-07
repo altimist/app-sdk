@@ -291,5 +291,9 @@ npm, public packages under `@altimist/*`. Packages stay `private: true` until pu
 This repo is public, so its history names no person (rule set 7 Dec 2026).
 
 - **Identity:** every commit's author and committer is `Altimist <noreply@altimist.com>`. Set it per command (`git -c user.name=Altimist -c user.email=noreply@altimist.com commit …`) or in this clone's local config, never globally. Fix a branch with another identity before merging: `git rebase --exec 'git -c user.name=Altimist -c user.email=noreply@altimist.com commit --amend --no-edit --reset-author' origin/main`.
-- **Merges:** rebase only (`gh pr merge <n> --rebase`). Squash and merge commits are turned off in the repo settings.
+- **Merges:** never with GitHub's merge button or `gh pr merge`. A GitHub rebase merge sets the committer to whoever merges, which puts a person's name in the history. Squash and merge commits are turned off in the repo settings; rebase merging stays on only because GitHub refuses to turn off all three, so the button is there but is not used. Instead, fast-forward `main` to the reviewed head:
+  1. Review the PR, then check its head from a fresh clone (`npm ci`, `npm run typecheck`, `npm test`, `npm run mutation`).
+  2. `git fetch origin pull/<n>/head && git push origin <verified-sha>:main` (the full sha you checked). It is a plain fast-forward, so the commits keep their Altimist author and committer, and GitHub closes the PR as merged.
+  3. If `main` has moved since, the push is refused as non-fast-forward. Rebase the PR branch onto `origin/main` locally with the Altimist identity (`git -c user.name=Altimist -c user.email=noreply@altimist.com rebase origin/main`), push it to the PR branch, check the new head from a fresh clone again, then push that sha to `main`.
+  Never force-push `main`.
 - **Content:** commit messages, PR descriptions and files name no people and hold no claude.ai session links. End a commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` only, with no `Claude-Session` line.

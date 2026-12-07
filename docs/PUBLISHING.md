@@ -129,8 +129,9 @@ node scripts/publish.mjs --commit "$sha"
 ```
 
 No `npm ci` is needed in your checkout: the script uses Node's built-ins only, and the clone installs
-its own dependencies. Then open the release record PR from the link it prints, and merge it with
-`gh pr merge <n> --rebase` (the only merge method this repo allows).
+its own dependencies. Then open the release record PR from the link it prints, check it, and merge it
+by fast-forwarding `main` to its head (`git fetch origin pull/<n>/head && git push origin <sha>:main`),
+not with GitHub's merge button, which would make you the committer (`CLAUDE.md`, "Commits and merges").
 
 The tag and the release record commit carry the git identity read from your checkout. This repo's
 history names no person (`CLAUDE.md`, "Commits and merges"), so before a real run set that
@@ -175,6 +176,7 @@ owner's machine), which is why the CI route stays the plan.
   after publishing, the registry pin, a dry run and full runs, with real git against a throwaway repo
   (your own git config is ignored) and a stubbed npm.
 - `node scripts/publish.integration.mjs --branch <branch> --commit <sha>` (by hand): a real dry run
-  against `origin` and the npm registry. Run 1 must skip `@altimist/app-auth` as private and publish
+  against `origin` and the npm registry. Run 1 must skip every package (all are private) and publish
   nothing; run 2 uses a test-only override (`"private": false`, version 0.0.1; not a command-line
-  flag) to reach the step before `npm publish`.
+  flag) to reach the step before `npm publish` for every package, answering each confirmation with
+  the name of the package just shown, and must produce one record per package.
