@@ -13,6 +13,7 @@
 import { createServer } from "node:http";
 import { parseArgs } from "node:util";
 import { runConformance } from "./conformance.js";
+import { accountProbe } from "./probe.js";
 import { createFakeIssuer } from "./testing.js";
 
 const { values } = parseArgs({
@@ -47,14 +48,7 @@ const report = await runConformance({
   clientId: values["client-id"],
   protectedPath: values["protected-path"],
   ceiling: values["skip-ceiling"] ? "skip" : "wait",
-  ...(probe && {
-    accountExists: async (sub: string) => {
-      const status = (await fetch(probe.replace("{sub}", encodeURIComponent(sub)), { redirect: "manual" })).status;
-      if (status === 200) return true;
-      if (status === 404) return false;
-      throw new Error(`the account probe answered ${status}; it must answer 200 (exists) or 404 (does not)`);
-    },
-  }),
+  ...(probe && { accountExists: accountProbe(probe) }),
 });
 server.close();
 

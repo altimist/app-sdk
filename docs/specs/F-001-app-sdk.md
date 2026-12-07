@@ -406,13 +406,13 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   App A is refused by App B, a staging token by production. Falsifiers: removing the `aud` check, or
   the `typ` check, turns the matching test red.
 - **AC-6 (US-1)** Built. **Falsifier check:** `npm run mutation` first runs the unmutated suite and
-  stops (exit 2) unless it is green. It then applies 28 library mutations (each security check in
-  `verify.ts`, `jwks.ts`, `session.ts`, `request.ts` and the D1 store removed or weakened, among them
+  stops (exit 2) unless it is green. It then applies 29 library mutations (each security check in
+  `verify.ts`, `jwks.ts`, `session.ts`, `request.ts`, the D1 store and the CLI's account probe removed or weakened, among them
   typ, alg in both layers, all four embedded-key headers and `x5c` alone, iss, aud, client_id, expiry,
   future iat and nbf, lifetime, scope, the `jti` spend, the loopback opt-in, the unknown-`kid` limit,
   the wait for a refetch in flight, private keys, redirects, the outage-is-not-a-refusal rule, the
   session caps, the renewal subject check, `Domain`, `SameSite`, the browser-like refusal, the cookie
-  deletion site check, the D1 spend condition) and 94 suite mutations (AC-13). A mutation counts as
+  deletion site check, the D1 spend condition, the probe's 200-or-404 rule) and 94 suite mutations (AC-13). A mutation counts as
   killed only when Vitest ran and reported at least one failed test (its JSON report); a run that did
   not start or failed without a failed test is an ERROR (exit 2), and a surviving mutation fails the
   command (exit 1). Requires Node 22.18 or later.
@@ -467,7 +467,7 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   always pass, turns a test red (94 mutations, all killed).
 - **AC-14 (US-2, US-4)** Built. The report names the library version, which a test keeps equal to
   `package.json`. The CLI runs the same suite against a server over HTTP and exits non-zero unless
-  every check passes; its account probe must answer 200 or 404, and any other status fails the check. Falsifier: bumping `package.json` without `src/version.ts` fails the runtime test.
+  every check passes; its account probe must answer 200 or 404, and any other status fails the check. Falsifiers: bumping `package.json` without `src/version.ts` fails the runtime test; reading any status but 200 as "does not exist" fails the probe test (`test/probe.test.ts`, a mutation in `npm run mutation`).
 
 ### Release and reach (pending: GitHub Actions)
 
