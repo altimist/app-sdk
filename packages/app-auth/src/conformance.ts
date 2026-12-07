@@ -145,10 +145,11 @@ export async function runConformance(o: ConformanceOptions): Promise<Conformance
   }
 
   // The key set is cached, and made-up kids cause at most one refetch per cooldown (AC-20): the rotation
-  // is allowed one fetch and the whole hostile burst at most one more.
+  // is allowed one fetch and the whole hostile burst at most one more. Each process keeps its own cache,
+  // so the App under test runs as one process (F-001 `/conformance`).
   await check("key-set-fetches", "AC-20", "the key set is cached: the rotation and the hostile burst cost at most two fetches", async () => {
     const n = o.issuer.jwksFetches - fetchesBeforeRotation;
-    if (n > 2) return `the key set was fetched ${n} times`;
+    if (n > 2) return `the key set was fetched ${n} times (at most 2 allowed; each process keeps its own cache, so run the App as one process for the suite)`;
   });
 
   // 4. Replay (AC-22). Presented concurrently, so a store that is not atomic is caught too.

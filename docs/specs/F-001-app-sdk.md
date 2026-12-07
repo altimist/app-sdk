@@ -282,7 +282,8 @@ skipped, and the library version. The report passes only when every check passes
 not a pass. There are 47 checks, in a fixed order (pinned by a test): the native session and the
 protected route, three browser-like refusals, the token only from `Authorization`, a key rotation, a
 refusal per hostile shape (28), the key set fetched at most twice across the rotation and the hostile
-burst, replay (four concurrent presentations, exactly one accepted, which catches a store that is not
+burst (so the App under test runs as one process: each process keeps its own key set cache, and an
+App run as several fails this check even when each process caches correctly), replay (four concurrent presentations, exactly one accepted, which catches a store that is not
 atomic), replay across routes (a token spent at the native session refused by `DELETE /api/account`
 for a live account), ending a session, account deletion by cookie and by token, a replayed deletion
 token, a cross-site deletion by cookie, deletion with no credential, the 15-minute ceiling, and no
