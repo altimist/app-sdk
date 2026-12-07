@@ -438,8 +438,9 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   verified (its `jti` is not spent); the token is read only from `Authorization: Bearer`; a key set
   outage reaches the App as an error, not a 401; account deletion accepts a fresh token or a live
   cookie, refuses a replayed token, an expired or unknown cookie and no credential, and refuses the
-  cookie path from another origin or with `Sec-Fetch-Site` `cross-site` or `same-site`. Falsifier:
-  removing the browser-like refusal makes three tests red.
+  cookie path from another origin or with `Sec-Fetch-Site` `cross-site` or `same-site` (a browser's
+  `Sec-Fetch-Site: same-origin` outranks comparing `Origin` with the request URL, which is `http://` on
+  Node behind a TLS-terminating proxy). Falsifier: removing the browser-like refusal makes 37 tests red.
 - **AC-11 (US-1)** Built for the static check; pending for a real Workers run. Library entry points
   import only `jose` and their own files, use no Node globals, and compile with no Node types; `jose`
   is the one dependency, pinned exactly. Pending: a `wrangler deploy --dry-run` bundle of an example
@@ -460,7 +461,8 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   requests, reading `?access_token=`, a key set that never refreshes, a verifier built per request,
   ignoring `DELETE /api/native-session`, sessions kept after deletion, deletion by cookie only, data
   kept after deletion, deletion with no credential, cross-site deletion by cookie) and 16 verifier
-  faults (`ignore:<code>`, one per refusal code, a hand-written verifier skipping that check). A test
+  faults (`ignore:<code>`, one for each of the 17 refusal codes but `replay`, which the App fault
+  "no `jti` spend" covers; a hand-written verifier skipping that check). A test
   asserts every check is failed by at least one fault. A probe that never sees the account fails the
   deletion checks. A skipped check (the ceiling, or deletion that cannot be observed) means the report
   does not pass. **Falsifier**, shown by AC-6's run: removing any one of the 47 checks, or making it
