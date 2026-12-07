@@ -76,7 +76,9 @@ Over HTTP, for a server in any language: start a **test build** configured with 
 `http://127.0.0.1:4455` (in JavaScript, with `allowLoopbackIssuer: true`), and a test-only account probe
 that answers 200 when an account exists and 404 when not. **Never ship the probe or the loopback issuer
 in a production build:** the probe tells anyone whether an account exists, and the loopback issuer
-trusts whatever listens on that port. Then
+trusts whatever listens on that port. Run it as **one process** (no Node cluster, `gunicorn -w 1`, one
+isolate): each process keeps its own key set cache, so several processes fetch the key set more
+often than the `key-set-fetches` check allows. Then
 
 ```
 npx app-auth-conformance --target http://127.0.0.1:8787 --client-id urn:altimist:app:<id>:staging \

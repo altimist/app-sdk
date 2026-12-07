@@ -225,6 +225,7 @@ Runs on Cloudflare Workers and Node 22 or later. One dependency (`jose`, pinned)
 | Rule | |
 |---|---|
 | Target | an isolated test instance of the App's release build, configured to trust the suite's test issuer (loopback only, a test-only switch) |
+| One process | the test instance runs as one process: each process keeps its own key set cache, and the suite allows at most two key set fetches |
 | Account probe | a test-only route that answers 200 or 404 for an account; the deletion checks pass only if the probe first sees the account |
 | Session ceiling | a full pass waits about 9.5 minutes for the ceiling check, or the run supplies a clock; a run that skips it does not pass |
 | Never deployed | the test issuer's trust and the probe are never in a deployed build |

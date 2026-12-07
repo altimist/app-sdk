@@ -28,7 +28,7 @@ const { values } = parseArgs({
   },
 });
 if (!values.target || !values["client-id"] || !values["protected-path"]) {
-  console.error("usage: app-auth-conformance --target <url> --client-id <urn:altimist:app:…> --protected-path <path> [--issuer-port 4455] [--account-probe <url with {sub}>] [--skip-ceiling] [--json]");
+  console.error("usage: app-auth-conformance --target <url> --client-id <urn:altimist:app:…> --protected-path <path> [--issuer-port 4455] [--account-probe <url with {sub}>] [--skip-ceiling] [--json]\n(run the App as one process: each process keeps its own key set cache)");
   process.exit(2);
 }
 const port = Number(values["issuer-port"]);
