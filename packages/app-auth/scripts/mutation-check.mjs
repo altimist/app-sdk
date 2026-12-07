@@ -41,6 +41,7 @@ const library = [
   ["request.ts", 'if (isBrowserLike(request)) throw new AppRequestError(400, "browser");', "", "browser-like refusal (AC-24)"],
   ["request.ts", '|| site === "cross-site" || site === "same-site")', ")", "cookie deletion refuses cross-site and same-site"],
   ["stores.ts", " WHERE ${table}.keep_until <= ?3", "", "D1 spend refuses an unexpired jti (AC-22)"],
+  ["probe.ts", "if (status === 404) return false;", "return false;", "CLI account probe: only 404 means gone (AC-14)", ["test/probe.test.ts"]],
 ];
 
 // Every conformance check, removed from the report and, separately, made to always pass.
