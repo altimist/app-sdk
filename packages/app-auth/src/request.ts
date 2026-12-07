@@ -67,10 +67,12 @@ export async function authenticateAccountDeletion(request: Request, options: Acc
     return { sub: verified.sub, via: "token" };
   }
   // A cookie rides along on cross-site and same-site requests (every <id>.altimist.app is same-site
-  // until the Public Suffix List entry is live, decision 15), so the cookie path refuses them.
+  // until the Public Suffix List entry is live, decision 15), so the cookie path refuses them. The browser's
+  // `Sec-Fetch-Site: same-origin` outranks comparing `Origin` with `request.url`, which is `http://` on Node
+  // behind a TLS-terminating proxy.
   const origin = request.headers.get("origin");
   const site = request.headers.get("sec-fetch-site");
-  if ((origin !== null && origin !== new URL(request.url).origin) || site === "cross-site" || site === "same-site")
+  if ((origin !== null && site !== "same-origin" && origin !== new URL(request.url).origin) || site === "cross-site" || site === "same-site")
     throw new AppRequestError(400, "browser");
   const value = cookieValue(request, options.cookieName);
   if (!value) throw new AppRequestError(401, "no_credential");
