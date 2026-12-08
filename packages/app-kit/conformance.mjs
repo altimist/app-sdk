@@ -47,7 +47,7 @@ export function undeclaredNames(htmls, tsc) {
 	try {
 		const files = htmls.map((html, i) => { const f = join(dir, `page${i}.js`); writeFileSync(f, /<script type="module">([\s\S]*?)<\/script>/.exec(html)[1]); return f; });
 		let out = '';
-		try { execFileSync(tsc, ['--ignoreConfig', '--allowJs', '--checkJs', '--noEmit', '--target', 'es2022', '--lib', 'es2022,dom,dom.iterable', '--module', 'esnext', '--skipLibCheck', '--types', '', ...files], { encoding: 'utf8' }); } catch (e) { out = String(e.stdout || '') + String(e.stderr || ''); }
+		try { execFileSync(tsc, ['--ignoreConfig', '--allowJs', '--checkJs', '--noEmit', '--target', 'es2022', '--lib', 'es2022,dom,dom.iterable', '--module', 'esnext', '--skipLibCheck', '--types', '', '--pretty', 'false', ...files], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { out = String(e.stdout || '') + String(e.stderr || ''); }
 		return out.split('\n').filter((l) => /error TS2304: Cannot find name/.test(l)).map((l) => l.replace(/^.*[\\/]/, ''));
 	} finally { rmSync(dir, { recursive: true, force: true }); }
 }
