@@ -153,8 +153,8 @@ only works from a supported CI.) The substitute is:
 
 Anyone with access to this repo can check a version: `npm view <name>@<version> dist.integrity` must
 equal the record's `integrity`, and `npm pack` at the tagged commit should give the same tarball.
-**While the repo is private, the tags and records are internal evidence only.** Outside users of a
-public package can see only npm's own `dist.integrity`. This is weaker than provenance (it trusts the
+**The tags and records are evidence only to those who can read this repo** (everyone, once it is
+public). Without them, users of a package can see only npm's own `dist.integrity`. This is weaker than provenance (it trusts the
 owner's machine), which is why the CI route stays the plan.
 
 ## Before the first publish
@@ -164,14 +164,16 @@ owner's machine), which is why the CI route stays the plan.
   package and the script both check the copy is identical). Every publishable `package.json` says
   `"license": "Apache-2.0"`. The script still refuses `UNLICENSED` as a guard and has no way to
   override it.
-- **What is publishable.** `@altimist/app-kit` and `@altimist/game-room` are publishable at 0.1.0
-  (approved 7 Dec 2026: ADR-103 accepted). The script publishes those two and skips `@altimist/app-auth`.
+- **What is publishable.** `@altimist/app-kit` and `@altimist/game-room` (approved 7 Dec 2026: ADR-103
+  accepted). Both were published at 0.1.0 on 8 Dec 2026 (tags on `eced699`, records in `releases/`),
+  so the script skips them as released until a version PR bumps them. It always skips
+  `@altimist/app-auth` (below).
 - **`private: true`: still blocks `@altimist/app-auth`.** It stays private until F-055 is approved
   (F-001 AC-3), and `packages/app-auth/test/runtime.test.ts` asserts it; the script skips it until
   then. Making it publishable is a reviewed PR that removes `private` and updates that test, together
   with a version PR (the script refuses `0.0.0`).
-- **The repo stays private until the first packages are live** on npm; the owner makes it public
-  after that (F-001 open question 3).
+- **The owner makes the repo public** now that the first packages are live on npm (F-001 open
+  question 3).
 
 ## Testing the script
 
@@ -180,7 +182,9 @@ owner's machine), which is why the CI route stays the plan.
   (your own git config is ignored) and a stubbed npm.
 - `node scripts/publish.integration.mjs --branch <branch> --commit <sha>` (by hand): a real dry run
   against `origin` and the npm registry. Run 1, the packages as they are, must skip the private ones
-  (`@altimist/app-auth`), reach the step before `npm publish` for every other one, and publish
-  nothing; run 2 uses a test-only override (`"private": false`, version 0.0.1; not a command-line
+  (`@altimist/app-auth`) and every package whose version already has a release tag on `origin` (the
+  test reads the tags itself with `git ls-remote`), reach the step before `npm publish` for every
+  other one, and publish nothing; when every publishable version is released, run 1 expects "nothing
+  to publish". Run 2 uses a test-only override (`"private": false`, version 0.0.1; not a command-line
   flag) to reach the step before `npm publish` for every package, answering each confirmation with
   the name of the package just shown, and must produce one record per package.

@@ -10,11 +10,14 @@ They name no game and carry no Altimist brand: an App brings its own look.
 
 ## Install
 
-Nothing is published yet. Once it is:
+`@altimist/app-kit` and `@altimist/game-room` are on npm at 0.1.0:
 
 ```bash
-npm install @altimist/app-auth @altimist/app-kit @altimist/game-room
+npm install @altimist/app-kit
+npm install @altimist/game-room
 ```
+
+`@altimist/app-auth` is private and not published yet (version 0.0.0), so it cannot be installed from npm.
 
 ## Usage
 
@@ -33,7 +36,7 @@ npm run build
 
 ## Deployment
 
-Packages are published publicly to npm under `@altimist/*`, each with its own version. While GitHub Actions is down, the owner publishes from their own machine with `node scripts/publish.mjs` (a fresh clone of a named `main` commit, the full suite, then confirm and publish); see [`docs/PUBLISHING.md`](./docs/PUBLISHING.md). Nothing is published yet.
+Packages are published publicly to npm under `@altimist/*`, each with its own version. The owner publishes from their own machine with `node scripts/publish.mjs` (a fresh clone of a named `main` commit, the full suite, then confirm and publish); see [`docs/PUBLISHING.md`](./docs/PUBLISHING.md). Each release has a git tag (`<name>@<version>`) and a release record in [`releases/`](./releases/).
 
 ## Documentation
 

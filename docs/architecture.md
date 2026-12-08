@@ -11,7 +11,7 @@
 
 ## System Overview
 
-`app-sdk` is a library repo, not a service. It publishes small, independently versioned public npm packages under `@altimist/*` that Apps on Altimist depend on (ADR-103, Proposed). Nothing here is deployed; App repos install the packages. The contract is [`specs/F-001-app-sdk.md`](./specs/F-001-app-sdk.md).
+`app-sdk` is a library repo, not a service. It publishes small, independently versioned public npm packages under `@altimist/*` that Apps on Altimist depend on (ADR-103, Accepted). Nothing here is deployed; App repos install the packages. The contract is [`specs/F-001-app-sdk.md`](./specs/F-001-app-sdk.md).
 
 ---
 
@@ -43,47 +43,22 @@
 
 ## Data Flow
 
-<Describe the main paths data takes through the system. ASCII diagrams
-welcome — they survive Git diffs better than image attachments.>
-
-```
-[User]
-   │
-   ▼
-[Component A] ──► [Component B]
-                      │
-                      ▼
-                  [Database]
-```
+- **Sign-in (`@altimist/app-auth`, not published yet):** an App's server receives a per-App token from Altimist ID (F-055, a draft), verifies it against Altimist ID's key set, spends its `jti` in a store the App supplies, and mints the App's own session.
+- **Play by code (`@altimist/game-room`):** the game's page (app-kit's shell) calls the routes the App's own Worker mounts with `gameApi`; each game lives in a `MoveListDO`, each device's games in a `GameAccountDO`.
+- `@altimist/app-kit`'s build helpers run at the App's build time and make files; they send nothing anywhere.
 
 ---
 
 ## External Dependencies
 
-| Dependency | Purpose | Failure mode |
+| Dependency | Used by | Purpose |
 |---|---|---|
-| <e.g. Vercel Postgres> | Primary data store | Reads/writes fail; app shows error state |
-| <e.g. SharePoint Graph API> | Document indexing | Indexing pauses; existing data still served |
-
----
-
-## Key Trade-offs
-
-<Decisions made deliberately, with the alternative considered and the reason.
-This is the "why" record. Examples:>
-
-- **Polling, not WebSockets.** Vercel serverless functions don't support
-  persistent WebSockets. Polling at 2s intervals is the right primitive
-  for this constraint.
-- **Hashed tokens, not encrypted.** SHA-256 hash means we can verify but
-  never recover; lost tokens require regeneration. Cost: re-onboard. Benefit:
-  zero exposure even if DB leaks.
+| `jose` | `@altimist/app-auth` | JWT and key-set checks |
+| three.js 0.186.1 (vendored, MIT) | `@altimist/app-kit` | the 3D board |
+| Cloudflare Workers and Durable Objects | `@altimist/game-room` | where the room runs, in the App's own Worker |
 
 ---
 
 ## Future / Open
 
-<What's planned that would change this architecture? Pending decisions?
-Known limitations?>
-
-- ...
+See the open questions in [`specs/F-001-app-sdk.md`](./specs/F-001-app-sdk.md).

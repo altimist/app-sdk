@@ -573,8 +573,8 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   `@altimist/app-kit` and `@altimist/game-room`, supplying Altimist's look, fonts and shield themselves
   (the migration is in this change's PR); the shell's `nativeSessionAnswer` contract stays as today.
 - Each App repo: depends on `@altimist/app-auth`, runs the suite in CI, runs Dependabot (AC-18).
-- `altimist-saas-iac`: nothing; this repo holds no secrets. npm trusted publishing is configured on
-  npm, not in a secret.
+- Secrets and environment: none. This repo holds no secrets and needs no environment variables.
+  npm trusted publishing is configured on npm, not in a secret.
 
 ### Open questions for leadership
 - See Open Questions 1 and 2.
@@ -587,7 +587,7 @@ Each criterion names its falsifier: a change that must turn it red. "Built" mean
   1 Dec 2026 by the owner: (c), the owner publishes by hand** (`docs/PUBLISHING.md`), until (a) is
   possible. Recent runs
   end in `startup_failure`, probably org billing or settings (not diagnosed). Options: (a) restore
-  Actions and publish with provenance as designed (recommended); (b) publish from the Spark's CI
+  Actions and publish with provenance as designed (recommended); (b) publish from a self-hosted CI
   without provenance, with a signed tag and a recorded checksum; (c) the owner publishes by hand from a
   clean clone of a tagged commit (`npm publish` with no provenance), recorded in the release notes;
   (d) wait. Owner: the repo owner.
