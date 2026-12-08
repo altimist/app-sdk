@@ -4,7 +4,7 @@
 > should know how to find what they need without reading every file.
 > **Update when:** Adding/removing a doc category, restructuring `docs/`.
 > **Related:** [`../README.md`](../README.md) for the project overview,
-> [`../CLAUDE.md`](../CLAUDE.md) for Claude Code rules.
+> [`../AGENTS.md`](../AGENTS.md) for how to work in this repo.
 
 ---
 
@@ -41,7 +41,7 @@ Each spec lists both its `Epic` (domain) and `Phase` (timing) in metadata.
 
 ## When to add what
 
-- **Substantial new feature** → write a spec in `specs/` first (see [Spec-First rule](../CLAUDE.md))
+- **Substantial new feature** → write a spec in `specs/` first (see [`specs/README.md`](./specs/README.md))
 - **Group of related upcoming features** → write an epic brief in `epics/`
 - **Operational procedure others might need at 2am** → write a runbook in `runbooks/`
 - **Architecture change** → update `architecture.md` (and add an ADR if you want, in a future `decisions/` folder)

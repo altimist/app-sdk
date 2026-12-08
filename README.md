@@ -40,7 +40,7 @@ Packages are published publicly to npm under `@altimist/*`, each with its own ve
 - [`docs/sdk/SDK.md`](./docs/sdk/SDK.md) — **the App SDK** (Preview): what an App on Altimist is and may do, and how to build one
 - [`docs/sdk/REFERENCE.md`](./docs/sdk/REFERENCE.md) — the SDK reference: every field, rule and limit
 - [`docs/sdk/examples/`](./docs/sdk/examples/) — worked examples (a game's own 3D pieces and moves)
-- [`CLAUDE.md`](./CLAUDE.md) — Claude Code rules (Altimist baseline + project-specific)
+- [`AGENTS.md`](./AGENTS.md) — how to work in this repo: checks, package rules, commits and merges
 - [`docs/`](./docs/README.md) — architecture, design, specs, epics, runbooks
 - [`docs/architecture.md`](./docs/architecture.md) — system architecture overview
 - [`docs/specs/`](./docs/specs/README.md) — feature specifications

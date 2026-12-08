@@ -38,8 +38,6 @@ Theme (org)  →  Epic (domain)  →  Feature spec (here)  →  User stories (in
 
 ## When to write a spec
 
-See the **Spec-First** rule in [`CLAUDE.md`](../../CLAUDE.md). Short version:
-
 **Write a spec when** the work is substantial — multi-layer, user-facing,
 data model change, new endpoint, security-sensitive, or > ~2 hours.
 

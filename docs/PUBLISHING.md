@@ -131,10 +131,10 @@ node scripts/publish.mjs --commit "$sha"
 No `npm ci` is needed in your checkout: the script uses Node's built-ins only, and the clone installs
 its own dependencies. Then open the release record PR from the link it prints, check it, and merge it
 by fast-forwarding `main` to its head (`git fetch origin pull/<n>/head && git push origin <sha>:main`),
-not with GitHub's merge button, which would make you the committer (`CLAUDE.md`, "Commits and merges").
+not with GitHub's merge button, which would make you the committer (`AGENTS.md`, "Commits and merges").
 
 The tag and the release record commit carry the git identity read from your checkout. This repo's
-history names no person (`CLAUDE.md`, "Commits and merges"), so before a real run set that
+history names no person (`AGENTS.md`, "Commits and merges"), so before a real run set that
 checkout's local identity, not your global one:
 `git config user.name Altimist && git config user.email noreply@altimist.com`.
 
