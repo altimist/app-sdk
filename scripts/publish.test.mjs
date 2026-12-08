@@ -147,8 +147,19 @@ function ownerEnv(extra = "") {
 }
 const OWNER = ownerEnv();
 
+// The checkout the script runs from is a stand-in made here, not the real one: the script reads the
+// owner's git identity from its checkout, and a real checkout's own .git/config (the identity
+// docs/PUBLISHING.md tells the owner to set) would otherwise leak into every test.
+const SELF = (() => {
+  const dir = mkdtempSync(join(root, "self-"));
+  sh(dir, "init", "--quiet");
+  mkdirSync(join(dir, "scripts"));
+  writeFileSync(join(dir, "scripts", "publish.mjs"), readFileSync(SCRIPT, "utf8"));
+  return join(dir, "scripts", "publish.mjs");
+})();
+
 const run = (fx, argv, extra = {}) =>
-  main(argv, { exec, ask: async () => "@altimist/demo", log: () => {}, env: OWNER, origin: fx.origin, selfPath: SCRIPT, tmp: root, retryMs: 1, ...extra });
+  main(argv, { exec, ask: async () => "@altimist/demo", log: () => {}, env: OWNER, origin: fx.origin, selfPath: SELF, tmp: root, retryMs: 1, ...extra });
 const published = () => calls.filter((c) => c.startsWith("publish"));
 const tags = (fx) => spawnSync("git", ["--git-dir", fx.origin, "tag"], { encoding: "utf8" }).stdout.trim();
 const branches = (fx) => sh(root, "--git-dir", fx.origin, "branch", "--format=%(refname:short)");
