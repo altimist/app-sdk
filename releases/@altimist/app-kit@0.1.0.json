@@ -1,0 +1,17 @@
+{
+  "package": "@altimist/app-kit",
+  "version": "0.1.0",
+  "commit": "eced6992cb52eb3e6ab2b9c96c3898d0511c85fa",
+  "integrity": "sha512-Ig/Vub7ndeLy/+WYeELaAmNCTIuY4LvZvXH7NUkg/UogKbnVqKwI7DEYuWo5fA8nA1KN4mcyhQVYCrh9zjKFdw==",
+  "tarball": "altimist-app-kit-0.1.0.tgz",
+  "registry": "https://registry.npmjs.org/",
+  "origin": "https://github.com/altimist/app-sdk",
+  "tag": "@altimist/app-kit@0.1.0",
+  "publishedAt": "2026-12-08T15:12:49.182Z",
+  "publishedBy": {
+    "git": "Altimist <noreply@altimist.com>",
+    "npm": "altimistdev"
+  },
+  "provenance": false,
+  "dryRun": false
+}

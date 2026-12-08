@@ -1,0 +1,17 @@
+{
+  "package": "@altimist/game-room",
+  "version": "0.1.0",
+  "commit": "eced6992cb52eb3e6ab2b9c96c3898d0511c85fa",
+  "integrity": "sha512-DMOhSiBhO7nrjrH41f/4LMnhtoRfhtTdPbFQKNjn+J0yUvqCjfJPqwy2Np9TMcUUeFpDBjKBRW2lpn9UAH/vCQ==",
+  "tarball": "altimist-game-room-0.1.0.tgz",
+  "registry": "https://registry.npmjs.org/",
+  "origin": "https://github.com/altimist/app-sdk",
+  "tag": "@altimist/game-room@0.1.0",
+  "publishedAt": "2026-12-08T15:36:56.790Z",
+  "publishedBy": {
+    "git": "Altimist <noreply@altimist.com>",
+    "npm": "altimistdev"
+  },
+  "provenance": false,
+  "dryRun": false
+}
